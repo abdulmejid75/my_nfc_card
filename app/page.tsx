@@ -1,69 +1,104 @@
 import Image from "next/image";
+import {
+  ArrowUpRight, BriefcaseBusiness, Globe2, Instagram, Linkedin,
+  MapPin, MessageCircle, Phone, Send, UserRoundPlus
+} from "lucide-react";
+import { profile } from "@/lib/profile";
+import CopyLinkButton from "@/components/copy-link-button";
+
+const socialIcons: Record<string, typeof Linkedin> = {
+  LinkedIn: Linkedin, Instagram, X: Globe2
+};
 
 export default function Home() {
+  const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(`Hello ${profile.name}, I found your profile.`)}`;
+  const telegramUrl = `https://t.me/${profile.telegramUsername}`;
+  const bannerStyle = profile.bannerImage
+    ? { backgroundImage: `url(${profile.bannerImage})` }
+    : undefined;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen px-4 py-8 sm:px-6 sm:py-14">
+      <div className="mx-auto w-full max-w-[460px]">
+        <div className="mb-5 text-center">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-stone-400">PERSONAL PROFILE</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <section className="overflow-hidden rounded-[30px] border border-stone-200/90 bg-white shadow-[0_24px_80px_rgba(28,25,23,0.10)]">
+          <div
+            className={`relative h-44 overflow-visible bg-cover bg-center ${profile.bannerImage ? "" : "bg-[linear-gradient(125deg,#d6d3d1_0%,#a8a29e_48%,#78716c_100%)]"}`}
+            style={bannerStyle}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-black/[0.02] to-black/10" />
+            <div className="absolute inset-x-0 bottom-0 h-px bg-white/40" />
+            <div className="absolute -bottom-[58px] left-1/2 z-10 h-32 w-32 -translate-x-1/2 overflow-hidden rounded-full border-[6px] border-white bg-stone-100 shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
+              <Image src={profile.photo} alt={`${profile.name} profile photo`} fill priority sizes="128px" className="object-cover" />
+            </div>
+          </div>
+
+          <div className="px-6 pb-7 pt-[4.9rem] sm:px-9 sm:pb-9">
+            <header className="text-center">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-stone-400">{profile.company}</p>
+              <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.045em] text-stone-900">{profile.name}</h1>
+              <p className="mt-2 text-sm font-medium text-stone-500">{profile.role}</p>
+              <p className="mx-auto mt-5 max-w-sm text-sm leading-7 text-stone-600">{profile.tagline}</p>
+            </header>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-stone-500">
+              <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness size={13} />{profile.company}</span>
+              <span className="inline-flex items-center gap-1.5"><MapPin size={13} />{profile.location}</span>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-stone-900 px-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2">
+                <MessageCircle size={16} />WhatsApp
+              </a>
+              <a href="/contact.vcf" download className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 text-sm font-semibold text-stone-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2">
+                <UserRoundPlus size={16} />Save contact
+              </a>
+            </div>
+
+            <div className="my-8 h-px bg-stone-100" />
+            <section aria-labelledby="contact-heading">
+              <h2 id="contact-heading" className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-stone-400">Contact</h2>
+              <div className="space-y-2.5">
+                <a href={`tel:${profile.phoneHref}`} className="group flex min-h-[58px] items-center justify-between rounded-2xl border border-stone-200/80 bg-stone-50/70 px-4 transition hover:border-stone-300 hover:bg-stone-50">
+                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-stone-500 shadow-sm ring-1 ring-stone-200/70"><Phone size={16} /></span><span className="text-sm font-medium text-stone-700">{profile.phoneDisplay}</span></span>
+                  <ArrowUpRight size={16} className="text-stone-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-stone-800" />
+                </a>
+                <a href={telegramUrl} target="_blank" rel="noreferrer" className="group flex min-h-[58px] items-center justify-between rounded-2xl border border-stone-200/80 bg-stone-50/70 px-4 transition hover:border-stone-300 hover:bg-stone-50">
+                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-stone-500 shadow-sm ring-1 ring-stone-200/70"><Send size={16} /></span><span className="text-sm font-medium text-stone-700">@{profile.telegramUsername}</span></span>
+                  <ArrowUpRight size={16} className="text-stone-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-stone-800" />
+                </a>
+                <a href={profile.instagramUrl} target="_blank" rel="noreferrer" className="group flex min-h-[58px] items-center justify-between rounded-2xl border border-stone-200/80 bg-stone-50/70 px-4 transition hover:border-stone-300 hover:bg-stone-50">
+                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-stone-500 shadow-sm ring-1 ring-stone-200/70"><Instagram size={16} /></span><span className="text-sm font-medium text-stone-700">@{profile.instagramUsername}</span></span>
+                  <ArrowUpRight size={16} className="text-stone-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-stone-800" />
+                </a>
+              </div>
+            </section>
+
+            {profile.socials.length > 0 && <>
+              <div className="my-8 h-px bg-stone-100" />
+              <section aria-labelledby="social-heading">
+                <h2 id="social-heading" className="text-[10px] font-bold uppercase tracking-[0.25em] text-stone-400">Social profiles</h2>
+                <div className="mt-3 divide-y divide-stone-100">
+                  {profile.socials.map((social) => {
+                    const Icon = socialIcons[social.label] ?? Globe2;
+                    return <a key={social.label} href={social.url} target="_blank" rel="noreferrer" className="group flex min-h-12 items-center justify-between py-2 text-sm transition hover:text-stone-950">
+                      <span className="flex items-center gap-3"><Icon size={17} className="text-stone-400" /><span className="font-medium text-stone-700">{social.label}</span><span className="text-xs text-stone-400">{social.handle}</span></span>
+                      <ArrowUpRight size={15} className="text-stone-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-stone-800" />
+                    </a>;
+                  })}
+                </div>
+              </section>
+            </>}
+
+            <div className="mt-7"><CopyLinkButton /></div>
+          </div>
+        </section>
+
+        <p className="mt-5 text-center text-[11px] text-stone-400">Scan · Connect · Save</p>
+      </div>
+    </main>
   );
 }
